@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+!.env.example
+logs/
+*.log
+uploads/
+storage/private_books/*
+!storage/private_books/.gitkeep

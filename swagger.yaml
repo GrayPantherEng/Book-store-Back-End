@@ -1,0 +1,116 @@
+openapi: 3.0.0
+info:
+  title: Book Store API
+  version: 1.0.0
+  description: Task 1 - Auth and Profile
+servers:
+  - url: http://localhost:3000/api
+
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }
+    refreshCookie: { type: apiKey, in: cookie, name: refresh_token }
+
+paths:
+  /auth/register:
+    post:
+      summary: Create an account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [full_name, email, password, role]
+              properties:
+                full_name: { type: string, example: Sara Ali }
+                email: { type: string, example: sara@example.com }
+                password: { type: string, example: passw0rd123 }
+                role: { type: string, enum: [student, teacher] }
+                phone: { type: string, nullable: true }
+                age: { type: integer, nullable: true }
+      responses:
+        '201': { description: token and user_data; sets the refresh cookie }
+        '422': { description: Invalid input or email/phone already used }
+        '429': { description: Too many attempts }
+  /auth/login:
+    post:
+      summary: Log in
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, example: sara@example.com }
+                password: { type: string, example: passw0rd123 }
+      responses:
+        '200': { description: token and user_data; sets the refresh cookie }
+        '401': { description: Wrong email or password }
+        '403': { description: Account is blocked }
+        '422': { description: Missing fields }
+        '429': { description: Too many attempts }
+  /auth/refresh:
+    post:
+      summary: Get a new access token
+      security: [{ refreshCookie: [] }]
+      responses:
+        '200': { description: token; replaces the refresh cookie }
+        '401': { description: Missing, used or expired refresh token }
+        '403': { description: Account is blocked }
+  /auth/logout:
+    post:
+      summary: Log out
+      security: [{ refreshCookie: [] }]
+      responses:
+        '200': { description: Refresh token revoked }
+  /profile:
+    get:
+      summary: Get own profile
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: 'user_data, purchases, cart_count' }
+        '401': { description: Not logged in }
+        '403': { description: Account is blocked }
+    put:
+      summary: Update own profile
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                full_name: { type: string }
+                phone: { type: string, nullable: true }
+                age: { type: integer, nullable: true }
+                password: { type: string }
+                current_password: { type: string }
+                bio:
+                  { type: string, nullable: true, description: Teachers only }
+      responses:
+        '200': { description: 'user_data, teacher_profile (teachers only)' }
+        '401': { description: Not logged in }
+        '403': { description: Account is blocked }
+        '422': { description: Invalid input }
+  /profile/avatar:
+    put:
+      summary: Upload or replace the teacher avatar
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [avatar]
+              properties:
+                avatar: { type: string, format: binary }
+      responses:
+        '200': { description: teacher_profile }
+        '401': { description: Not logged in }
+        '403': { description: Not a teacher }
+        '422': { description: Not a JPG, PNG or WEBP image of 2MB or less }
