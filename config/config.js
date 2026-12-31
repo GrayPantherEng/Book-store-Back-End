@@ -11,8 +11,11 @@ const settings = {
   port: env.DB_PORT,
   dialect: 'mysql',
   dialectOptions: {
-    // MySQL 8 password login needs this without TLS. Only safe on this machine.
-    ...(isLocal && { allowPublicKeyRetrieval: true }),
+    // MySQL 8 password login needs this without TLS. Only safe on this machine
+    // or on a host's private network.
+    ...((isLocal || env.DB_ALLOW_PUBLIC_KEY_RETRIEVAL) && {
+      allowPublicKeyRetrieval: true,
+    }),
     // A database on another machine should be reached over TLS
     ...(env.DB_SSL && { ssl: { rejectUnauthorized: true } }),
   },

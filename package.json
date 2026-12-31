@@ -9,6 +9,7 @@
   },
   "scripts": {
     "start": "node server.js",
+    "start:deploy": "npm run migrate && npm run seed && npm start",
     "dev": "node --watch server.js",
     "migrate": "sequelize-cli db:migrate",
     "migrate:undo": "sequelize-cli db:migrate:undo",

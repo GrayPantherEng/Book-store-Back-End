@@ -11,6 +11,9 @@ const { AVATAR_DIR, AVATAR_URL } = require('./utils/avatar');
 
 const app = express();
 
+// Behind a proxy, read the visitor's address so limits apply per person
+app.set('trust proxy', env.TRUST_PROXY);
+
 app.use(morganMiddleware);
 app.use(cors({ origin: env.CORS_ORIGIN.split(','), credentials: true }));
 app.use(express.json({ limit: '100kb' }));
@@ -25,6 +28,9 @@ app.use(
     setHeaders: (res) => res.set('X-Content-Type-Options', 'nosniff'),
   }),
 );
+
+// Lets the host check that the server is up
+app.get('/api/health', (req, res) => res.json({ success: true }));
 
 // Slows down password guessing
 const authLimiter = rateLimit({

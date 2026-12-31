@@ -1,4 +1,4 @@
-const { cleanEnv, str, port, bool, makeValidator } = require('envalid');
+const { cleanEnv, str, port, num, bool, makeValidator } = require('envalid');
 
 // Only load .env file in development/testing (not production)
 if (process.env.NODE_ENV !== 'production') {
@@ -25,6 +25,9 @@ const env = cleanEnv(process.env, {
   DB_PASSWORD: str(),
   DB_NAME: str(),
   DB_SSL: bool({ default: false }),
+  DB_ALLOW_PUBLIC_KEY_RETRIEVAL: bool({ default: false }),
+  // Number of proxies in front of the app (1 on Railway)
+  TRUST_PROXY: num({ default: 0 }),
   JWT_SECRET: secret(),
   CORS_ORIGIN: str({ default: 'http://localhost:5173' }),
   COOKIE_SAMESITE: str({ default: 'lax', choices: ['lax', 'strict', 'none'] }),
