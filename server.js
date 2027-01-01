@@ -19,8 +19,6 @@ app.use(cors({ origin: env.CORS_ORIGIN.split(','), credentials: true }));
 app.use(express.json({ limit: '100kb' }));
 app.use(cookieParser());
 
-require('./config/swagger')(app);
-
 // Public profile pictures
 app.use(
   AVATAR_URL,

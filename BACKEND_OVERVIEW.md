@@ -4,7 +4,7 @@
 
 ## Stack
 
-Node.js 22, Express 5, Sequelize, MySQL 8, JWT, bcryptjs, envalid, Winston and Morgan (logging), Swagger, ESLint and Prettier.
+Node.js 22, Express 5, Sequelize, MySQL 8, JWT, bcryptjs, envalid, Winston and Morgan (logging), Postman, ESLint and Prettier.
 
 ## Folder structure
 
@@ -14,8 +14,7 @@ backend/
 │   ├── env.js             # validated environment variables
 │   ├── database.js        # Sequelize connection
 │   ├── logger.js          # Winston
-│   ├── morgan.js          # request logging
-│   └── swagger.js         # API docs at /api-docs
+│   └── morgan.js          # request logging
 ├── middleware/
 │   └── auth.js            # token check, blocked accounts, roles
 ├── migrations/            # database changes
@@ -24,13 +23,13 @@ backend/
 │   ├── userSignup.js      # register
 │   ├── userLogin.js       # login, refresh, logout
 │   └── userManagement.js  # profile
-├── seeders/               # demo data
+├── postman/               # collection to import
+├── seeders/               # first admin account
 ├── storage/private_books/ # later: protected book files
 ├── tests/
 ├── uploads/avatars/       # public teacher pictures
 ├── utils/                 # validation, tokens, responses, avatar
 ├── server.js              # app setup, CORS, routes, error handling
-├── swagger.yaml
 └── .env.example
 ```
 
@@ -45,7 +44,7 @@ Request flow: **route → auth middleware → route handler → Sequelize model*
 - JSON field names in `snake_case`, matching the database (`full_name`, `is_active`)
 - All routes start with `/api`
 - Local base URL: `http://localhost:3000/api`
-- Interactive API docs: `http://localhost:3000/api-docs`
+- Postman collection: `postman/bookstore.postman_collection.json`
 
 ## Authentication
 

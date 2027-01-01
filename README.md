@@ -16,7 +16,13 @@ npm run seed      # optional: creates the admin from ADMIN_EMAIL and ADMIN_PASSW
 npm run dev
 ```
 
-The API is at `http://localhost:3000/api`, and you can try it at `http://localhost:3000/api-docs`.
+The API is at `http://localhost:3000/api`.
+
+## Try it in Postman
+
+1. In Postman, choose **Import** and select `postman/bookstore.postman_collection.json`.
+2. For a hosted server, set the `baseUrl` collection variable to its address.
+3. Run **Register** or **Login** first. The access token is saved for the other requests.
 
 ## Other commands
 
@@ -50,7 +56,7 @@ ADMIN_PASSWORD=<strong password>
 4. In **Settings**, set the start command to `npm run start:deploy` and the healthcheck path to `/api/health`.
 5. Under **Settings → Networking**, choose **Generate Domain**.
 
-Open `https://<your-domain>/api-docs` to try the API. Pushes to the connected branch deploy again.
+Set `baseUrl` in Postman to `https://<your-domain>` to try the API. Pushes to the connected branch deploy again.
 
 This is a test server: use test data only. Uploaded avatars are lost on each redeploy unless a volume is mounted at `/app/uploads`.
 
